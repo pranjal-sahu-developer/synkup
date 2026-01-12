@@ -1,9 +1,10 @@
 import axios from "axios";
 
-//const BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:5001/api" : "/api";
+// Use environment variable or fallback to production URL
+const BASE_URL = import.meta.env.VITE_API_URL || "https://synkup-backend-5mp1.onrender.com/api";
 
- const axiosInstance = axios.create({
-  baseURL: "http://localhost:5001/api",
+const axiosInstance = axios.create({
+  baseURL: BASE_URL,
   withCredentials: true, // send cookies with the request
 });
 
